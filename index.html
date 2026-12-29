@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="fr"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>CALCENZO</title>
+
+<style> body {   background: #111111;   color: white;   font-family: Arial, sans-serif;   text-align: center;   margin: 0;   padding: 20px; }  h1 {   background: linear-gradient(to right, #ff0000, #ff3300, #ff7700, #ffcc00, #ffff00);   -webkit-background-clip: text;   background-clip: text;   color: transparent;   font-size: 38px;   font-weight: bold;   margin-bottom: 25px; }  .calculatrice {   background: #222222;   padding: 20px;   border-radius: 20px;   max-width: 350px;   margin: auto;   box-shadow: 0 0 15px #ff3300; }  #ecran {   width: 90%;   height: 55px;   margin-bottom: 15px;   border: 2px solid #ffcc00;   border-radius: 10px;   background: #111111;   color: white;   font-size: 25px;   text-align: right;   padding: 5px; }  .boutons {   display: grid;   grid-template-columns: repeat(4, 1fr);   gap: 10px; }  button {   background: #292929;   color: white;   border: 2px solid #ffcc00;   border-radius: 12px;   padding: 15px 5px;   font-size: 20px;   cursor: pointer; }  button.operation, button.danger {   background: #d91414;   color: white; }  button:active {   background: #ffcc00;   color: black; }  #historique {   background: #222222;   padding: 10px;   margin: 20px auto;   border-radius: 15px;   max-width: 350px;   text-align: left; }  #historique h3 {   color: #ffcc00;   text-align: center; }  #listeHistorique {   padding-left: 20px; }  #listeHistorique li {   padding: 5px;   color: white; } </style>
+
+</head>
+
+<body>
+
+<h1>CALCENZO 🧮</h1>
+
+<div class="calculatrice">
+
+<input type="text" id="ecran" readonly>
+
+<div class="boutons">
+  <button class="danger" onclick="effacer()">AC</button>
+  <button class="danger" onclick="supprimer()">DEL</button>
+  <button class="operation" onclick="pourcentage()">%</button>
+  <button class="operation" onclick="ajouter('/')">÷</button>
+
+<button onclick="ajouter('7')">7</button>
+<button onclick="ajouter('8')">8</button>
+<button onclick="ajouter('9')">9</button>
+<button class="operation" onclick="ajouter('*')">×</button>
+
+<button onclick="ajouter('4')">4</button>
+<button onclick="ajouter('5')">5</button>
+<button onclick="ajouter('6')">6</button>
+<button class="operation" onclick="ajouter('-')">−</button>
+
+<button onclick="ajouter('1')">1</button>
+<button onclick="ajouter('2')">2</button>
+<button onclick="ajouter('3')">3</button>
+<button class="operation" onclick="ajouter('+')">+</button>
+
+<button onclick="ajouter('0')">0</button>
+<button onclick="ajouter('.')">.</button>
+<button onclick="ajouter('00')">00</button>
+<button class="operation" onclick="calculer()">=</button>
+
+</div>
+
+</div>
+
+<div id="historique">   <h3>Historique des calculs</h3>   <ul id="listeHistorique"></ul> </div>
+
+<script> let ecran = document.getElementById("ecran");  function ajouter(valeur) {   if (ecran.value === "Erreur") {     ecran.value = "";   }   ecran.value += valeur; }  function effacer() {   ecran.value = ""; }  function supprimer() {   ecran.value = ecran.value.slice(0, -1); }  function pourcentage() {   if (ecran.value !== "") {     try {       let resultat = eval(ecran.value);       ecran.value = resultat / 100;     } catch {       ecran.value = "Erreur";     }   } }  function calculer() {   try {     let expression = ecran.value;      if (!/^[0-9+\-*/.() ]+$/.test(expression)) {       throw new Error("Expression invalide");     }      let resultat = Function(       '"use strict"; return (' + expression + ')'     )();      if (!Number.isFinite(resultat)) {       throw new Error("Calcul impossible");     }      ecran.value = resultat;      let liste = document.getElementById("listeHistorique");     let element = document.createElement("li");      element.textContent = expression + " = " + resultat;     liste.prepend(element);      while (liste.children.length > 5) {       liste.removeChild(liste.lastChild);     }    } catch {     ecran.value = "Erreur";   } } </script>
+
+</body> </html>
